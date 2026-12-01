@@ -1,0 +1,31 @@
+<!doctype html><html lang="es" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Nexus Vocacional · Estudio</title><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="stylesheet" href="styles.css"></head><body><div class="wrap">
+<div class="logo"><img src="icon-192.png" alt="Nexus Vocacional"><div><h1>Nexus Vocacional</h1><span class="mut">Hábitos de estudio · Estilos de aprendizaje</span></div></div>
+
+<section class="screen card" id="s-home"><h2>Inicio</h2><p class="mut">Evaluación de hábitos y actitudes hacia el estudio y de estilos de aprendizaje, con análisis integrado e informe editable.</p>
+<button class="btn" data-act="nueva">Nueva evaluación</button><button class="btn sec" data-act="hist">Historial</button><button class="btn sec" data-act="codigo">Cargar código de respuestas</button></section>
+
+<section class="screen card" id="s-datos" hidden><h2>Datos del evaluado</h2>
+<label>Nombre<input id="d-nombre" autocomplete="off"></label><label>Apellido<input id="d-apellido" autocomplete="off"></label>
+<label class="solo-pro">DNI<input id="d-dni" inputmode="numeric"></label><label>Edad<input id="d-edad" type="number" min="5" max="99"></label>
+<label>Institución educativa<input id="d-inst"></label><label>Curso/año<input id="d-curso"></label><label>Fecha de evaluación<input id="d-fecha"></label>
+<label class="solo-pro">Orientador/a<input id="d-orientador"></label>
+<label class="mut solo-rem"><input type="checkbox" id="d-ok">Acepto que mis respuestas se usen solo con fines de orientación y que las conozca únicamente el profesional a cargo. Si soy menor, cuento con la autorización de un adulto responsable.</label>
+<p class="err" id="d-err"></p><button class="btn" id="d-btn" data-act="datosOk">Comenzar</button><button class="btn sec solo-pro" data-act="home">Volver</button></section>
+
+<section class="screen" id="s-q" hidden><div class="card"><div class="mut" id="qt"></div><div class="mut" id="qn"></div><div class="bar"><b id="qb"></b></div><p id="qq"></p><div class="qopts" id="qo"></div><button class="btn sec" id="qback" data-act="atras">← Atrás</button></div></section>
+
+<section class="screen" id="s-resH" hidden><div class="card" id="rH"></div><div class="card noprint"><button class="btn" data-act="contH">Continuar con estilos de aprendizaje</button></div></section>
+<section class="screen" id="s-resE" hidden><div class="card" id="rE"></div><div class="card noprint"><button class="btn" data-act="contE">Ver integración e informe</button></div></section>
+
+<section class="screen" id="s-rep" hidden><div class="card" id="integ"></div><div class="card"><h2>Informe (editable)</h2><p class="mut">Podés modificar el texto antes de guardarlo o exportarlo.</p><textarea id="inf" class="informe"></textarea>
+<div class="noprint"><button class="btn" data-act="guardar">Guardar en historial</button><button class="btn sec" data-act="imprimir">Imprimir</button><button class="btn sec" data-act="imprimir">Guardar PDF</button><button class="btn sec" data-act="word">Exportar a Word</button><button class="btn sec" data-act="copiar">Copiar informe</button><button class="btn sec" data-act="regenerar">Regenerar texto</button><button class="btn sec" data-act="home">Inicio</button></div><p class="mut" id="rmsg"></p>
+<p class="mut">Para guardar como PDF, elegí "Guardar como PDF" como destino en la ventana de impresión.</p></div></section>
+
+<section class="screen card" id="s-hist" hidden><h2>Historial</h2><input id="buscar" placeholder="Buscar por apellido, nombre o DNI"><div id="hlista"></div><button class="btn sec" data-act="home">Volver</button></section>
+<section class="screen card" id="s-code" hidden><h2>Cargar código de respuestas</h2><p class="mut">Pegá el código que envió la persona evaluada a distancia.</p><textarea id="cin" rows="4"></textarea><p class="err" id="cerr"></p><button class="btn" data-act="leer">Cargar</button><button class="btn sec" data-act="home">Volver</button></section>
+<section class="screen card" id="s-fin" hidden><h2>¡Gracias por contestar!</h2><p>Tus respuestas fueron registradas. Para que tu profesional las reciba, enviale este código:</p><textarea id="code" rows="4" readonly></textarea>
+<a class="btn" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a><a class="btn sec" id="ml">Enviar por correo</a><button class="btn sec" data-act="copiarCodigo">Copiar código</button><p class="mut" id="cm"></p></section>
+</div><div id="print"></div>
+<script>window.NX_REMOTE=true</script>
+<script type="module" src="main.js"></script></body></html>
