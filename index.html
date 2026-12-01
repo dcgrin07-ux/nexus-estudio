@@ -5,7 +5,15 @@
 <section class="screen card" id="s-home"><h2>Inicio</h2><p class="mut">Evaluación de hábitos y actitudes hacia el estudio y de estilos de aprendizaje, con análisis integrado e informe editable.</p>
 <button class="btn" data-act="nueva">Nueva evaluación</button><button class="btn sec" data-act="hist">Historial</button><button class="btn sec" data-act="codigo">Cargar código de respuestas</button>
 <h2 style="margin-top:22px">Enviar la prueba a distancia</h2><p class="mut">El enlace es siempre el mismo para todas las personas: no hace falta generar uno nuevo cada vez. Cada persona te devuelve sus respuestas con un código.</p>
-<input id="dnom" placeholder="Nombre de la persona (opcional)"><a class="btn" id="dwa" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn sec" data-act="copiarEnlace">Copiar enlace</button><button class="btn sec" data-act="copiarMsg">Copiar mensaje</button><p class="mut" id="dmsg"></p></section>
+<input id="dnom" placeholder="Nombre de la persona (opcional)">
+
+<div class="remote-link" style="margin:10px 0 12px;padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(127,160,255,.06)">
+<div class="mut" style="margin-bottom:6px">ENLACE PARA ENVIAR AL ALUMNO</div>
+<input id="dlink" type="text" value="https://dcgrin07-ux.github.io/nexus-estudio/distancia.html" readonly style="margin:0 0 8px">
+<a class="btn sec" id="dopen" href="https://dcgrin07-ux.github.io/nexus-estudio/distancia.html" target="_blank" rel="noopener">Abrir evaluación</a>
+</div>
+
+<a class="btn" id="dwa" target="_blank" rel="noopener">💬 Enviar por WhatsApp</a><button class="btn sec" data-act="copiarEnlace">📋 Copiar enlace</button><button class="btn sec" data-act="copiarMsg">📨 Copiar mensaje</button><p class="mut" id="dmsg"></p></section>
 
 <section class="screen card" id="s-datos" hidden><h2>Datos del evaluado</h2>
 <label>Nombre<input id="d-nombre" autocomplete="off"></label><label>Apellido<input id="d-apellido" autocomplete="off"></label>
@@ -17,10 +25,10 @@
 
 <section class="screen" id="s-q" hidden><div class="card"><div class="mut" id="qt"></div><div class="mut" id="qn"></div><div class="bar"><b id="qb"></b></div><p id="qq"></p><div class="qopts" id="qo"></div><button class="btn sec" id="qback" data-act="atras">← Atrás</button></div></section>
 
-<section class="screen" id="s-resH" hidden><div class="card" id="rH"></div><div class="card noprint"><button class="btn" data-act="contH">Continuar con estilos de aprendizaje</button></div></section>
-<section class="screen" id="s-resE" hidden><div class="card" id="rE"></div><div class="card noprint"><button class="btn" data-act="contE">Ver integración e informe</button></div></section>
+<section class="screen card" id="s-resH" hidden><div class="card" id="rH"></div><div class="card noprint"><button class="btn" data-act="contH">Continuar con estilos de aprendizaje</button></div></section>
+<section class="screen card" id="s-resE" hidden><div class="card" id="rE"></div><div class="card noprint"><button class="btn" data-act="contE">Ver integración e informe</button></div></section>
 
-<section class="screen" id="s-rep" hidden><div class="card" id="integ"></div><div class="card"><h2>Informe (editable)</h2><p class="mut">Podés modificar el texto antes de guardarlo o exportarlo.</p><textarea id="inf" class="informe"></textarea>
+<section class="screen card" id="s-rep" hidden><div class="card" id="integ"></div><div class="card"><h2>Informe (editable)</h2><p class="mut">Podés modificar el texto antes de guardarlo o exportarlo.</p><textarea id="inf" class="informe"></textarea>
 <div class="noprint"><button class="btn" data-act="guardar">Guardar en historial</button><button class="btn sec" data-act="imprimir">Imprimir</button><button class="btn sec" data-act="imprimir">Guardar PDF</button><button class="btn sec" data-act="word">Exportar a Word</button><button class="btn sec" data-act="copiar">Copiar informe</button><button class="btn sec" data-act="regenerar">Regenerar texto</button><button class="btn sec" data-act="home">Inicio</button></div><p class="mut" id="rmsg"></p>
 <p class="mut">Para guardar como PDF, elegí "Guardar como PDF" como destino en la ventana de impresión.</p></div></section>
 
