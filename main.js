@@ -72,6 +72,9 @@ function terminarQ() {
   else { if (REM) finRemoto(); else vistaE(); }
 }
 
+const enlace = () => { try { return new URL('distancia.html', location.href).href; } catch (e) { return 'distancia.html'; } };
+const mensaje = () => { const n = $('dnom').value.trim(); return 'Hola' + (n ? ' ' + n : '') + '. Te comparto una prueba de hábitos de estudio y estilos de aprendizaje (Nexus Vocacional). Son 49 preguntas. Hacela en un lugar tranquilo y respondé con sinceridad: no hay respuestas buenas ni malas.\n\nTocá este enlace para empezar:\n\n' + enlace() + '\n\nAl final tocá "Enviar por WhatsApp" y mandame el código que se genera.'; };
+const refrescar = () => { $('dwa').href = 'https://wa.me/?text=' + encodeURIComponent(mensaje()); };
 const ACT = {
   nueva() { S = nuevo(); irDatos(); },
   hist() { $('buscar').value = ''; historial(); show('s-hist'); },
@@ -97,6 +100,8 @@ const ACT = {
   guardar() { guardar(false); },
   imprimir, word,
   copiar() { cp($('inf').value, 'rmsg'); },
+  copiarEnlace() { cp(enlace(), 'dmsg'); },
+  copiarMsg() { cp(mensaje(), 'dmsg'); },
   copiarCodigo() { cp($('code').value, 'cm'); },
   abrir(b) { const r = cargar().find(x => x.id === b.dataset.id); if (!r) return; S = nuevo(); S.id = r.id; S.datos = r.datos; S.h = r.h; S.e = r.e; vistaInforme(r.informe); },
   borrar(b) { if (!confirm('¿Eliminar esta evaluación del historial? No se puede deshacer.')) return; guardarTodo(cargar().filter(x => x.id !== b.dataset.id)); historial(); },
@@ -104,4 +109,5 @@ const ACT = {
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (b && ACT[b.dataset.act]) ACT[b.dataset.act](b); });
 $('buscar').addEventListener('input', historial);
+$('dnom').addEventListener('input', refrescar); refrescar();
 if (REM) { document.querySelectorAll('.solo-pro').forEach(e => { e.hidden = true; }); S.modo = 'nueva'; irDatos(); } else { document.querySelectorAll('.solo-rem').forEach(e => { e.hidden = true; }); show('s-home'); }
