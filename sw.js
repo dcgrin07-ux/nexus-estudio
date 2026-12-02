@@ -1,30 +1,116 @@
-// Service worker de Nexus Vocacional. Al cambiar cualquier archivo, subí el número de versión (V).
-const V = 'nexus-estudio-v1';
-const FILES = ["./", "index.html", "styles.css", "main.js", "config.js", "habitsQuestions.js", "learningStylesQuestions.js", "habitsScoring.js", "learningStylesScoring.js", "integratedAnalysis.js", "storage.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "maskable-512.png", "apple-touch-icon.png", "favicon-32.png"];
+// Service worker de Nexus Vocacional.
+// Al cambiar cualquier archivo, subir el número de versión.
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+const V = 'nexus-estudio-v2';
+
+const FILES = [
+  "./",
+  "index.html",
+  "styles.css",
+  "main.js",
+  "config.js",
+  "habitsQuestions.js",
+  "learningStylesQuestions.js",
+  "habitsScoring.js",
+  "learningStylesScoring.js",
+  "integratedAnalysis.js",
+  "storage.js",
+  "manifest.webmanifest",
+  "icon-192.png",
+  "icon-512.png",
+  "maskable-512.png",
+  "apple-touch-icon.png",
+  "favicon-32.png"
+];
+
+self.addEventListener('install', event => {
+  event.waitUntil(
+    caches
+      .open(V)
+      .then(cache => cache.addAll(FILES))
+      .then(() => self.skipWaiting())
+  );
 });
 
-self.addEventListener('activate', e => {
-  e.waitUntil(
-    caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== V).map(k => caches.delete(k))))
+self.addEventListener('activate', event => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then(keys =>
+        Promise.all(
+          keys
+            .filter(key => key !== V)
+            .map(key => caches.delete(key))
+        )
+      )
       .then(() => self.clients.claim())
   );
 });
 
-self.addEventListener('fetch', e => {
-  const req = e.request;
-  if (req.method !== 'GET') return;
-  if (req.mode === 'navigate') {
-    // Páginas: primero la red (para tener la última versión) y, sin conexión, la copia guardada.
-    e.respondWith(
-      fetch(req).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(req, cp)); return res; })
-        .catch(() => caches.match(req).then(r => r || caches.match('index.html')))
-    );
+self.addEventListener('fetch', event => {
+  const req = event.request;
+
+  if (req.method !== 'GET') {
     return;
   }
-  // Resto de archivos: primero la copia guardada.
-  e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(req, cp)); return res; })));
+
+  /*
+   * Navegación:
+   * primero intenta obtener la página desde Internet.
+   * Si no hay conexión, usa la copia guardada.
+   */
+  if (req.mode === 'navigate') {
+
+    event.respondWith(
+      fetch(req)
+        .then(response => {
+
+          const copy = response.clone();
+
+          caches
+            .open(V)
+            .then(cache => cache.put(req, copy));
+
+          return response;
+
+        })
+        .catch(() => {
+
+          return caches.match(req)
+            .then(response =>
+              response || caches.match('index.html')
+            );
+
+        })
+    );
+
+    return;
+  }
+
+  /*
+   * Archivos de la aplicación:
+   * intenta primero Internet para evitar ejecutar
+   * versiones antiguas de JavaScript.
+   */
+  event.respondWith(
+
+    fetch(req)
+      .then(response => {
+
+        const copy = response.clone();
+
+        caches
+          .open(V)
+          .then(cache => cache.put(req, copy));
+
+        return response;
+
+      })
+      .catch(() => {
+
+        return caches.match(req);
+
+      })
+
+  );
 });
