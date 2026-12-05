@@ -1,7 +1,7 @@
 // Service worker de Nexus Vocacional.
 // Al cambiar cualquier archivo, subir el número de versión.
 
-const V = 'nexus-estudio-v2';
+const V = 'nexus-estudio-v3';
 
 const FILES = [
   "./",
