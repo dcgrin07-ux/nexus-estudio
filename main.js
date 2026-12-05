@@ -25,6 +25,17 @@ const show = id => {
 };
 
 const hoy = () => new Date().toLocaleDateString('es-AR');
+const safeFile = s => String(s || 'sin_nombre')
+  .normalize('NFD')
+  .replace(/[\u0300-\u036f]/g, '')
+  .replace(/[^a-zA-Z0-9_-]+/g, '_')
+  .replace(/^_+|_+$/g, '') || 'sin_nombre';
+const fileBase = () => [
+  'Nexus-Estudio',
+  safeFile([S.datos.apellido, S.datos.nombre].filter(Boolean).join('_')),
+  safeFile(S.datos.orientador || 'sin_orientador'),
+  new Date().toISOString().slice(0, 10)
+].join('_');
 
 const nuevo = () => ({
   datos: {},
@@ -338,6 +349,8 @@ function vistaInforme(texto) {
       .join(' ') +
     '</p>';
 
+  $('orientadorInforme').value = S.datos.orientador || '';
+
   $('inf').value =
     texto ||
     informeTexto(S.datos, h, e);
@@ -589,6 +602,18 @@ function finRemoto() {
    IMPRESIÓN
    ========================================================= */
 
+function guardarPDF() {
+  if (!validarOrientador()) return;
+  imprimir();
+}
+
+function validarOrientador() {
+  if (S.datos.orientador && S.datos.orientador.trim()) return true;
+  $('rmsg').textContent = 'Completá el nombre del orientador o la orientadora antes de guardar.';
+  $('orientadorInforme').focus();
+  return false;
+}
+
 function imprimir() {
   const d = S.datos;
 
@@ -623,9 +648,72 @@ function imprimir() {
 
     '</div>';
 
+  const title = document.title;
+  document.title = fileBase();
+
   try {
     window.print();
   } catch (e) {}
+
+  setTimeout(() => {
+    document.title = title;
+  }, 1000);
+}
+
+/* =========================================================
+   JSON PARA INTEGRACIÓN
+   ========================================================= */
+
+function exportarJSON() {
+  if (!validarOrientador()) return;
+  guardar(true);
+
+  const registro = {
+    schemaVersion: 1,
+    appId: 'nexus-estudio',
+    appName: 'Nexus Estudio',
+    appVersion: APP.version || '1.0',
+    evaluatedPerson: {
+      name: [S.datos.nombre, S.datos.apellido].filter(Boolean).join(' '),
+      age: S.datos.edad || '',
+      currentOccupation: S.datos.curso || '',
+      assessmentDate: S.datos.fecha || '',
+      source: { ...S.datos }
+    },
+    counselor: { name: S.datos.orientador || '' },
+    responses: {
+      habitos: S.h.slice(),
+      estilosAprendizaje: S.e.slice()
+    },
+    results: {
+      habitos: scoreH(S.h),
+      estilosAprendizaje: scoreE(S.e)
+    },
+    observations: '',
+    report: {
+      text: $('integ').innerText + '\n\n' + $('inf').value,
+      html: $('s-rep').innerHTML,
+      habitosVisuales: $('rH').innerHTML,
+      estilosVisuales: $('rE').innerHTML
+    },
+    id: S.id,
+    exportedAt: new Date().toISOString()
+  };
+
+  const a = document.createElement('a');
+  const url = URL.createObjectURL(
+    new Blob(
+      [JSON.stringify(registro, null, 2)],
+      { type: 'application/json;charset=utf-8' }
+    )
+  );
+
+  a.href = url;
+  a.download = fileBase() + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 /* =========================================================
@@ -685,8 +773,7 @@ function word() {
     );
 
   a.download =
-    'Informe_' +
-    (d.apellido || 'evaluado') +
+    fileBase() +
     '.doc';
 
   document.body.appendChild(a);
@@ -991,7 +1078,9 @@ const ACT = {
   },
 
   imprimir,
+  pdf: guardarPDF,
   word,
+  json: exportarJSON,
 
   copiar() {
     cp(
@@ -1105,6 +1194,14 @@ document.addEventListener(
 
       ACT[b.dataset.act](b);
     }
+  }
+);
+
+$('orientadorInforme').addEventListener(
+  'input',
+  e => {
+    S.datos.orientador = e.target.value.trim();
+    guardar(true);
   }
 );
 
